@@ -3,7 +3,7 @@ from langchain_core.outputs import Generation, LLMResult
 from typing import Optional, List, Mapping, Any
 from openai import OpenAI
 
-class NematronCoreLLM(BaseLLM):
+class NemotronCoreLLM(BaseLLM):
     api_key: str
     model: str = "nvidia/nemotron-nano-9b-v2:free"
     base_url: str = "https://openrouter.ai/api/v1"

@@ -1,5 +1,5 @@
 from gemini_core import GoogleCoreLLM
-from nematron_core import NematronCoreLLM
+from nemotron_core import NemotronCoreLLM
 from template import template
 from api_bank import models_table
 from langchain_core.runnables import RunnableLambda
@@ -18,7 +18,7 @@ class core(object):
                 llm = GoogleCoreLLM(api_key=self.models_table_obj.retrive_api(query['model']))
             
             if query['model'] == 'nemotron':
-                llm = NematronCoreLLM(api_key=self.models_table_obj.retrive_api(query['model']))
+                llm = NemotronCoreLLM(api_key=self.models_table_obj.retrive_api(query['model']))
             
             prompt = template(query["instruction"], query["query"], query["format"])
             chain = prompt.format_query() | llm
@@ -36,21 +36,4 @@ class core(object):
         result = combined_chain.invoke({})
         return result
     
-    
-Lis  = [
-    {
-        "model": "gemini",
-        "instruction": "Summarize the following text in one line.",
-        "query": "Explain the benefits of electric vehicles in simple language.",
-        "format": "plain text"
-    },
-    {
-        "model": "gemini",
-        "instruction": "Summarize the following text in one line with focus on environmental impact and economic factors.",
-        "query": "Explain the benefits of electric vehicles in simple language.",
-        "format": "markdown"
-    }
-]
 
-c = core(Lis)
-print(c.response())
