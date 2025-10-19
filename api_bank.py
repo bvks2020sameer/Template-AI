@@ -39,7 +39,7 @@ class models_table(object):
         session = Session()
         result = session.query(self.table_obj).filter(self.table_obj.model == model).first()
         session.close()
-        return result
+        return result.api_key if result else None 
 
     def update_api(self, model_name, new_api):
         Session = sessionmaker(bind=self.engine)
