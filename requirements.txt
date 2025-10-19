@@ -1,0 +1,6 @@
+google-genai
+openai
+langchain
+langchain-text-splitters
+tiktoken
+sqlalchemy

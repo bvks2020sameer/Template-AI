@@ -1,0 +1,5 @@
+check.py
+api_key.json
+__pycache__/
+*.pyc
+.vscode/
